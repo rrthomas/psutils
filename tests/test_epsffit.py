@@ -59,6 +59,15 @@ pytestmark = make_tests(
         ["-c", "0", "0", "500", "400"],
         "plot.eps",
     ),
+    *(
+        Case(name, ["-c", "-m", "-s", "36", "36", "576", "756"], f"{name}.eps")
+        for name in (
+            "bbox-neg-int",
+            "bbox-neg-llx",
+            "bbox-neg-real",
+            "bbox-neg-spaces",
+        )
+    ),
 )
 
 
