@@ -5,6 +5,7 @@ Released under the GPL version 3, or (at your option) any later version.
 """
 
 import argparse
+import math
 import re
 import sys
 import warnings
@@ -12,6 +13,11 @@ import warnings
 from psutils.argparse import HelpFormatter, PaperContext, add_basic_arguments
 from psutils.io import setup_input_and_output
 from psutils.warnings import die, simple_warning
+
+
+# A signed integer or real number, as allowed in a %%BoundingBox: line
+_NUM = rb"([-+]?(?:\d+\.?\d*|\.\d+))"
+BBOX_RE = rb"%%BoundingBox:\s*" + rb"\s+".join([_NUM] * 4) + rb"\s*$"
 
 
 def get_parser() -> argparse.ArgumentParser:
@@ -106,16 +112,14 @@ def epsffit(argv: list[str] = sys.argv[1:]) -> None:
         for line in infile:
             if re.match(b"%[%!]", line):  # still in comment section
                 if line.startswith(b"%%BoundingBox:"):
-                    m = re.match(
-                        b"%%BoundingBox: +([\\d.]+) +([\\d.]+) +([\\d.]+) +([\\d.]+)$",
-                        line,
-                    )
+                    m = re.match(BBOX_RE, line)
                     if m:
                         bbfound = True
-                        llx = int(m[1])  # accept doubles, but convert to int
-                        lly = int(m[2])
-                        urx = int(float(m[3]) + 0.5)
-                        ury = int(float(m[4]) + 0.5)
+                        # Round outwards so the box always encloses the image
+                        llx = math.floor(float(m[1]))
+                        lly = math.floor(float(m[2]))
+                        urx = math.ceil(float(m[3]))
+                        ury = math.ceil(float(m[4]))
                 elif line.startswith(b"%%EndComments"):  # don't repeat %%EndComments
                     break
                 else:
