@@ -68,6 +68,15 @@ pytestmark = make_tests(
             "bbox-neg-spaces",
         )
     ),
+    *(
+        Case(name, ["36", "36", "576", "756"], f"{name}.eps", error=2)
+        for name in (
+            "bbox-missing",
+            "bbox-garbage",
+            "bbox-inverted",
+            "bbox-zero-width",
+        )
+    ),
 )
 
 
