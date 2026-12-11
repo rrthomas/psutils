@@ -1,0 +1,30 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%HiResBoundingBox: -0.5 -10.25 99.5 59.75
+%%Title: bbox-neg-real
+%%LanguageLevel: 1
+%%Pages: 1
+%%BoundingBox: 52 36 559 756
+%%EndComments
+save /showpage{}def /copypage{}def /erasepage{}def
+gsave 480.653 43.129 translate
+90 rotate
+7.129 7.129 scale
+%%Page: 1 1
+% Unfilled box just inside the bounding box, "hello, world" centred in it.
+/llx -0.5 def /lly -10.25 def /urx 99.5 def /ury 59.75 def
+gsave
+1 setlinewidth
+llx 0.5 add lly 0.5 add moveto
+urx 0.5 sub lly 0.5 add lineto
+urx 0.5 sub ury 0.5 sub lineto
+llx 0.5 add ury 0.5 sub lineto
+closepath stroke
+/Helvetica findfont 12 scalefont setfont
+(hello, world) dup stringwidth pop
+urx llx sub exch sub 2 div llx add
+lly ury add 2 div 4 sub
+moveto show
+grestore
+%%EOF
+grestore
+restore showpage
