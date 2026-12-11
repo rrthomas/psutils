@@ -1,0 +1,23 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%BoundingBox:   -10   -20  110    80  
+%%Title: bbox-neg-spaces
+%%LanguageLevel: 1
+%%Pages: 1
+%%EndComments
+%%Page: 1 1
+% Unfilled box just inside the bounding box, "hello, world" centred in it.
+/llx -10 def /lly -20 def /urx 110 def /ury 80 def
+gsave
+1 setlinewidth
+llx 0.5 add lly 0.5 add moveto
+urx 0.5 sub lly 0.5 add lineto
+urx 0.5 sub ury 0.5 sub lineto
+llx 0.5 add ury 0.5 sub lineto
+closepath stroke
+/Helvetica findfont 12 scalefont setfont
+(hello, world) dup stringwidth pop
+urx llx sub exch sub 2 div llx add
+lly ury add 2 div 4 sub
+moveto show
+grestore
+%%EOF
